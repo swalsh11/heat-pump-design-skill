@@ -149,27 +149,61 @@ a specific clause to a client or assessor.)
 
 ## Room heat loss & radiator sizing calc
 
-Standard SEAI/Heat-Geek-style room-by-room sign-off method:
+Full column-by-column workflow, matching the formulas in
+`references/seai_room_radiator_sizing_template.xlsx` in this repo (an
+anonymised, from-scratch rebuild of the SEAI/Heat-Geek-style room-by-room
+sign-off sheet — live Excel formulas, generic room names/example numbers, no
+real address or file metadata). Header inputs, entered once: **HLI**
+[W/K/m²], **Design Flow Temp** [°C], **Return Temp** [°C] (their mean minus
+room temp drives emitter output below), **External Design Temp** [°C].
 
-- **Room heat loss [W]** = HLI [W/K/m²] × room area [m²] × (design room temp − external
-  design temp). HLI itself (SEAI's Heat Loss Indicator, W/K.m² of total floor area)
-  comes from a full DEAP/BER-style fabric assessment, not a guess — in one
-  worked example, HLI moved from 1.88 in 2022 to ~1.28 after fabric/MVHR
-  upgrades (loft/wall insulation, mechanical ventilation with heat recovery).
-- **Radiator output at design ΔT** = manufacturer-rated output at their test ΔT
-  (usually ΔT50 or ΔT30) × conversion factor, where
-  `conversion factor = (ΔT_design / ΔT_ref)^n`, `n` = radiator exponent (~1.3,
-  1.3–1.4 for panel radiators, lower for UFH/low-temp emitters), and
-  `ΔT_design = flow/return mean − room design temp` (e.g. mean of (45+40)/2=42.5
-  − 18°C room = 24.5°C).
-- Sum emitter output per room must meet or exceed room heat loss at the design
-  flow/return pair — check every room individually, not just the whole-house total
-  (a correct whole-house total can still hide an undersized room).
-- Cross-check: total heat pump output at the design outdoor temp (from its
-  EN14825 Ecodesign data table, i.e. the manufacturer's Tj -7/+2/+7/+12/TOL kW
-  figures) must sit close to total heat loss at design conditions — not
-  comfortably above it, **and apply the defrost-derating note above to that
-  generation figure before comparing**, not the raw EN14825 number.
+Per room, left to right:
+1. **Room Area** [m²] and **Design Room Temp** [°C] — input (design room
+   temps follow CIBSE Guide A occupancy defaults: ~18°C halls/bedrooms, ~20°C
+   living/kitchen, ~22°C bathrooms).
+2. **Room Heat Loss** [W] = `HLI × Area × (Design Room Temp − External Design Temp)`.
+3. Emitter **Type/Manufacturer/Model** and **Number of emitters/sections** — input.
+4. **Heat output from manufacturer** [W] at their stated **ΔT basis** (ΔT30 or
+   ΔT50 — record which; never read a catalogue kW figure without its basis).
+5. **Radiator Exponent n** — input, 1.3 for panel radiators (lower for UFH/
+   low-temp emitters), per manufacturer or CIBSE guidance.
+6. **ΔTdesign for heat output** [°C] = `mean(Flow, Return) − Design Room Temp`
+   — e.g. mean(45,40)=42.5, minus an 18°C room = 24.5°C.
+7. **Conversion Factor** = `(ΔTdesign / ΔT basis)^n` — e.g.
+   `(24.5/30)^1.3 ≈ 0.7685`. This is the radiator-exponent calculation the
+   spreadsheet is built around: it re-rates the manufacturer's test-condition
+   output down (or up) to the actual design ΔT.
+8. **Single emitter output at ΔTdesign** [W] = `manufacturer output × conversion factor`.
+9. **Total heat emitters output** [W] = `single emitter output × number of emitters/sections`.
+10. **Output/Heat Loss ratio** = `Total heat emitters output / Room Heat Loss`
+    — check this is ≥1.0 **per room**, not just on the whole-house total (a
+    correct whole-house total can still hide one undersized room), and flag
+    it if it's *far* above 1.0 (an oversized emitter raising flow temp
+    unnecessarily, same waste as an oversized compressor).
+11. **UF output** [W/m²] — the underfloor-heating equivalent of steps 4-9 when
+    "Type of emitter" is UFH rather than radiator: output is quoted directly
+    per m² of floor rather than per manufacturer unit (see the UFH tog/spacing
+    notes below for what actually drives that number).
+
+Whole-dwelling summary rows:
+- **Total Heat Loss** = Σ(Room Heat Loss), **Total Output** = Σ(Total heat
+  emitters output) — cross-check against the heat pump's own output at the
+  design outdoor temp (from its EN14825 Ecodesign Tj data table), **after
+  applying the defrost-derating note above to that generation figure** —
+  should sit close to Total Heat Loss, not comfortably above it.
+- **Area of Dwelling** (the official/treated floor area) vs. the simple sum
+  of listed room areas — these can legitimately differ (circulation space,
+  rooms excluded from the heat-loss schedule) and reconciling the gap is
+  worth a sanity check, not just taking the smaller/larger figure.
+- **HLI (Design)** = `Total Heat Loss / (Area of Dwelling × (21 − External Design Temp))`.
+  Note the **21°C here is a fixed reference mean internal temperature**, not
+  each room's own design temp (which varies 18/20/22 above) — this is why a
+  computed HLI (Design) figure won't exactly match a naive area-weighted
+  average of the per-room HLI inputs, and why it can differ from a BER's
+  own reported HLI if that was calculated under a different convention.
+- **Heat pump output at design conditions** [kW] — the manufacturer figure
+  actually being designed against; compare directly to Total Heat Loss as
+  the final sanity check for the whole design.
 
 **Ventilation heat loss — the HLI shortcut vs. the rigorous method.** CIBSE's
 2026 update (covered on Urban Plumbers YouTube, see below) replaces the old
@@ -515,6 +549,12 @@ circuit method), "Do Not Install Underfloor Heating With a Heat Pump Before
 Watching This Video" (UFH tog/spacing, real install walkthrough), "Why The
 NIBE S2125-12 Heat Pump is Perfect for 7kW Homes" (minimum modulation field
 comparison, flow-rate worked example).
+
+## Reference files in this repo
+
+- `references/seai_room_radiator_sizing_template.xlsx` — a working template
+  implementing the room-by-room workflow above (live formulas, generic
+  example rooms/numbers) — open it directly and adapt for a real job.
 
 ## Sources
 

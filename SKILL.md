@@ -173,6 +173,89 @@ post directly before quoting a number as exact.)
   false-trigger a shutdown," so don't trust a single sensor chain for a
   borderline ΔT without a second, independent measurement confirming it.
 
+## Heat Geek YouTube — additional design rules
+
+Pulled directly from heatgeek.com's YouTube channel (Adam, the presenter).
+
+**Buffers/LLH — "distortion" mechanism** ("Why NOT to use Buffers or Low Loss
+Headers"): an LLH is only needed when (a) secondary-side flow rate must exceed
+what the generator's own pump/boiler can deliver (classic case: UFH), or (b)
+the generator's pump lacks head to reach the furthest emitter — modern
+ErP-compliant pumps (~7m head) rarely have this problem. When primary and
+secondary flow rates differ across an LLH, the generator ends up running
+hotter than necessary ("distortion") — worked example: a 28kW/ΔT20 boiler (20
+L/min) feeding a 40 L/min secondary blends to a 60°C primary-side average vs a
+55°C emitter-side average (~5°C of wasted temperature); at half the design
+secondary flow the distortion roughly doubles. **This gets worse, not better,
+at part load** — exactly where a modulating heat pump spends most of its time
+— because the primary-side flow drops faster than the secondary-side demand
+does. Industry rule of thumb: secondary flow ~30% faster than primary;
+Viessmann targets ΔT15 on the secondary/emitter side specifically to limit
+distortion. Preferred fix for a UFH-plus-radiators system: a close-coupled tee
+at the UFH manifold (isolates distortion to the low-temp UFH loop only) rather
+than a full LLH — workable directly, no separation at all, when the UFH load
+is roughly under 1/3 of the generator's output.
+
+**Radiator sizing cheat sheet** ("Should I Upgrade My Radiators For A Heat
+Pump?"): identify radiator type from its two-digit label (first digit =
+panels, second = convector fins: Type 11, 21, 22, 33); measure surface area
+(height × width, m²); multiply by a W/m² figure for that type at 50°C mean
+water temp (cited ΔT30/50°C-MWT figures: Type 11 ≈ 800, Type 21 ≈ 1140, Type
+22 ≈ 1500, Type 33 ≈ 2200 W/m² — a second, lower table exists for 40°C MWT).
+To size a replacement: required W ÷ W/m² = required m², then ÷ a typical 0.6m
+height for required width. Explicitly a ballpark tool, not a substitute for
+the full room-by-room heat-loss + radiator-exponent calc above — use it to
+sanity-check a quote, not to design a job.
+
+**Pipework — refines the "pipe design rules" section below** ("Do I Need To
+Upgrade My Pipework For A Heat Pump Install?"): pipe size is driven by flow
+rate (kW ÷ ΔT), not by system temperature as such — a 10kW boiler at 70°C and
+a 10kW heat pump at 30°C both need the same ~30 L/min and the same 28mm pipe,
+*given the same ΔT*. The real driver of the "heat pumps need bigger pipe"
+worry is ΔT (heat pumps ~5-7°C vs a modern boiler's ΔT20, i.e. ~3-4x the flow
+for the same kW) — but existing UK pipework is usually fine anyway, because
+(a) pre-2005 systems were often designed around ΔT11, i.e. already ~2x modern
+boiler-design flow rate, and (b) fabric upgrades since installation have
+typically ~halved heat loss, roughly doubling spare pipe capacity relative to
+need. Target velocity ~0.9 m/s practical design point (range 0.5-1.5 m/s) —
+above it, frictional resistance/pump-head demand rises sharply. Worked
+example: 22mm primary at ΔT5 is comfortable to ~6kW, workable to ~7kW (ΔT
+drifting to ~6 or velocity to ~1 m/s); 12kW through 22mm would need ΔT to
+widen to ~10, which most heat pumps won't run well at or may fault on. Often
+only the generator-to-tee run needs upsizing to 28mm; existing 22mm branches
+can stay since flow splits between them; 15mm radiator branches are fine to
+~3kW per circuit. Plastic pipe: jump one size up vs the copper figures (push-
+fit insert restriction); glycol: multiply capacity by ~0.9 (lower specific
+heat than water). A volumiser (not a full buffer/LLH) is Heat Geek's preferred
+fix when *extra system volume* rather than hydraulic separation is the actual
+need.
+
+**Controls for efficiency** ("How To Control Your Heating For Maximum
+Efficiency"): DHW cylinder store as low as comfort allows (~50°C typical for
+a reasonably sized cylinder, hotter only for small cylinders), plus a weekly
+Legionella high-temp cycle; best DHW heat-up time is early afternoon (best COP)
+unless a cheap overnight tariff changes the economics. Setback no more than
+3°C below comfort setpoint — "trickle" the background heat rather than letting
+the building fully cool and forcing a hard recovery ramp; holiday/absence
+mode: drop 1°C/day away to a floor of ~15°C (never below 12°C, frost/mould
+risk). Lower the weather-comp curve whenever fabric improves (e.g. after a
+loft-insulation top-up) — the curve number is standing in for the property's
+heat-loss-vs-flow-temp relationship, so an insulation upgrade without a curve
+re-tune leaves efficiency on the table.
+
+**Heat loss rule-of-thumb bands** ("What Size Heat Pump/Boiler Do I Need?"):
+industry-average UK heat loss is ~6-8kW per dwelling (vs. inflated boiler-era
+manufacturer sizing charts suggesting 20-40kW) — oversizing from those charts
+is exactly the failure mode the Domoney paper measured. Rough W/m² of total
+floor area at design outdoor temp, 21°C indoor (ballpark only, not a
+substitute for a room-by-room survey): pre-upgrade Victorian/solid-wall
+95-110; same era with some glazing/loft upgrades 65-85; further-upgraded
+40-65; pre-2006 new build or full renovation 30-50; recent new build 20-40;
+low-carbon 10-20; passivhaus <10. A genuine heat-loss survey takes a surveyor
+1-2 hours on-site measuring every wall/window/door/insulation depth/radiator
+before any calculation — a useful gut-check on whether a quote's design is
+real or a guess.
+
 ## Pipe design rules and mass flow rate
 
 Heat output and flow rate are linked by `Power (kW) = flow rate (l/min) × ΔT (°C)
@@ -324,3 +407,8 @@ choices, each tied to a mechanism above:
 - Michael de Podesta, [Protons for Breakfast](https://protonsforbreakfast.wordpress.com/)
   blog — independent long-run heat pump monitoring.
 - [raomin/ESPAltherma](https://github.com/raomin/ESPAltherma).
+- Heat Geek YouTube channel ([@heatgeek](https://youtube.com/@heatgeek)):
+  "Why NOT to use Buffers or Low Loss Headers," "Should I Upgrade My Radiators
+  For A Heat Pump?," "Do I Need To Upgrade My Pipework For A Heat Pump
+  Install?," "How To Control Your Heating For Maximum Efficiency," "What Size
+  Heat Pump/Boiler Do I Need?"

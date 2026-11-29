@@ -78,6 +78,24 @@ the same room. Manufacturer radiator catalogue outputs are rated at ΔT50 (mean
 water temp − room temp) — always re-correct with the radiator-exponent formula
 below before comparing to a heat-pump-era ΔT, never read catalogue kW directly.
 
+**Heat Geek's own explicit rule of thumb**: for every 1K hotter the heat pump
+has to run, you lose **~2.5% efficiency** — the practical, quotable form of the
+radiator-exponent (n=1.3) relationship above. Worked example from their own
+material (zoning article): closing a zone forces the curve ~3°C hotter to
+compensate for the lost emission area, COP drops 2.6→2.3 and electrical draw
+rises 769W→815W for the same heat delivered — a measured, not just modelled,
+instance of the 2.5%/K rule. Quote this number directly when a client asks
+"does it really matter" about a curve change, zoning, or a few degrees of
+flow-temp margin.
+
+Related, on system durability rather than efficiency: corrosion rate in a
+heating system roughly **doubles for every 10°C rise** (cited figures: ~10 mpa
+at 50°C vs ~20 mpa at 60°C) — one more reason low flow temps are a win beyond
+COP alone. Open-vented systems see corrosion drop again above ~80-90°C as
+dissolved oxygen escapes, but sealed systems (the norm on a heat-pump retrofit)
+never get that relief, so this cuts only one way for a heat pump: lower flow
+temp is better for the pipework, not just the COP.
+
 ## Regulatory standards: EU, Ireland, UK
 
 The room-by-room method below isn't just Heat Geek practice — it's what the
@@ -105,6 +123,12 @@ scheme, or installer sign-off, not just "best practice."
   the ongoing shift from R32 to R290 (propane) units; worth a mention when
   discussing unit choice/future-proofing, since it affects charge-size limits
   and which units remain available to spec over a design's service life.
+  R290's GWP is ~3 vs R410A's ~2000. Practical install consequence: a 1m
+  ignition-source exclusion zone is required around an R290 outdoor unit —
+  Vaillant's aroTHERM pro addresses this with a "Flexible Space Function"
+  (continuous low-speed fan) that shrinks the exclusion zone to directly
+  under/around the unit itself, worth checking for on other R290 units if
+  siting space is tight.
 
 **Ireland:**
 - **SEAI Domestic Technical Standards and Specifications (DTSS)** — the
@@ -238,6 +262,12 @@ across radiators+UFH (avoiding mixing-valve/zoning complexity) can be
 preserved by retaining one radiator in that room to make up the output
 shortfall, rather than running a second, hotter UFH loop.
 
+**Quick annual-consumption rule of thumb** (heatgeek.com cheat sheet, ballpark
+only — not a substitute for proper degree-day/SCOP-based modelling): design
+heat loss (kW) × 1500 ≈ annual heating kWh; design heat loss (kW) × 500 ≈
+annual DHW kWh. Useful for a fast sense-check against a client's existing
+bills before committing to the full room-by-room calc.
+
 ## Evidence base: Domoney et al., CATE 2024
 
 Domoney, L., Kinnane, O., Khan, S.A., O'Donovan, A., Colclough, S., Lennon, D.,
@@ -271,6 +301,32 @@ temporarily raise flow temp (lowering instantaneous COP) specifically to break a
 low-ΔT short-cycling loop, trading a bit of instantaneous efficiency for much
 better overall PR — worth raising if a user is debating a controls/firmware
 tweak vs. a hardware re-size.
+
+## Field data: Heat Geek's own install base
+
+Heat Geek's fleet-wide analysis of 50 of their own heat pump installs
+(Vaillant on-board measurement, 1 year), per heatgeek.com ("The Secret To
+High Heat Pump Efficiencies"): heating-only SCOP **4.20** across the fleet
+(including pre-1925 properties), **4.48** for their "Elite" installer subset,
+4.26 once DHW is included (DHW mode costs ~0.2 off SCOP, matching the
+SH-beats-DHW pattern already noted elsewhere in this skill). Their own
+pre-install prediction for the fleet was 3.85 — actual measured performance
+beat the prediction by 10%+. Benchmarked against the UK's national
+Electrification of Heat Project average of 2.8 — **design/commissioning
+quality, not property age or fabric, is what separates a 2.8 from a 4.2+**;
+their data showed property age doesn't predict efficiency, consistent with
+this skill's broader point that matching generation/emission/load beats
+insulating first. They also contribute to and cite
+[heatpumpmonitor.org](https://heatpumpmonitor.org) as a second public,
+independently-viewable performance dataset alongside their own fleet figures.
+
+A concrete single-building example of the same effect (heatgeek.com, "How
+Our Heat Pump Runs At Over 600% Efficiency"): Heat Geek's own uninsulated
+1960s office — SCOP **3.0** in its first winter (pre-radiator-upsize), rising
+to a 42-day average of **5.16** and a peak of **5.9**, achieved purely by
+upsizing radiators and dropping the weather-comp curve (0.8→0.6) — **no
+insulation or fabric changes**. Same lesson as Domoney stage 1→3 and the
+worked home case study below, on a different building type and heat pump.
 
 ## Independent field data: Protons for Breakfast
 
@@ -315,7 +371,11 @@ secondary flow rates differ across an LLH, the generator ends up running
 hotter than necessary ("distortion") — worked example: a 28kW/ΔT20 boiler (20
 L/min) feeding a 40 L/min secondary blends to a 60°C primary-side average vs a
 55°C emitter-side average (~5°C of wasted temperature); at half the design
-secondary flow the distortion roughly doubles. **This gets worse, not better,
+secondary flow the distortion roughly doubles. Quantified as a formula
+(heatgeek.com, "Distortion Factor"): **DF = (dt1 − dt2) / 2**, where dt1/dt2
+are the primary/secondary-side ΔTs — gives the number of degrees hotter the
+generator is forced to run, directly from the two ΔTs, without needing the
+full worked-example blend calculation above. **This gets worse, not better,
 at part load** — exactly where a modulating heat pump spends most of its time
 — because the primary-side flow drops faster than the secondary-side demand
 does. Industry rule of thumb (SEDBUK-adjacent, cited as "Sipsey" in the
@@ -331,7 +391,9 @@ Pump?"): identify radiator type from its two-digit label (first digit =
 panels, second = convector fins: Type 11, 21, 22, 33); measure surface area
 (height × width, m²); multiply by a W/m² figure for that type at 50°C mean
 water temp (cited ΔT30/50°C-MWT figures: Type 11 ≈ 800, Type 21 ≈ 1140, Type
-22 ≈ 1500, Type 33 ≈ 2200 W/m² — a second, lower table exists for 40°C MWT).
+22 ≈ 1500, Type 33 ≈ 2200 W/m²; the corresponding 40°C-MWT table: Type 11 ≈
+550, Type 21 ≈ 800, Type 22 ≈ 1050, Type 33 ≈ 1500 W/m² — use whichever
+matches the design flow temp actually being targeted).
 To size a replacement: required W ÷ W/m² = required m², then ÷ a typical 0.6m
 height for required width. Explicitly a ballpark tool, not a substitute for
 the full room-by-room heat-loss + radiator-exponent calc above — use it to
@@ -371,7 +433,13 @@ mode: drop 1°C/day away to a floor of ~15°C (never below 12°C, frost/mould
 risk). Lower the weather-comp curve whenever fabric improves (e.g. after a
 loft-insulation top-up) — the curve number is standing in for the property's
 heat-loss-vs-flow-temp relationship, so an insulation upgrade without a curve
-re-tune leaves efficiency on the table.
+re-tune leaves efficiency on the table. Steady-state running (the point of
+all the above) also widens the *comfort* band itself, not just efficiency —
+someone who only felt comfortable in a narrow 20-21°C range under on/off
+boiler-style cycling often finds 19-22°C comfortable once heating is
+continuous and low-flow-temp, attributed to more radiant and less convective
+heat transfer. Worth mentioning to a client who's sceptical that a lower
+curve will still feel warm enough.
 
 **Heat loss rule-of-thumb bands** ("What Size Heat Pump/Boiler Do I Need?"):
 industry-average UK heat loss is ~6-8kW per dwelling (vs. inflated boiler-era
@@ -409,7 +477,12 @@ retrofit pipework problems:
   real risk category** — their separate article on it points to a dedicated
   microbore capacity table for flow problems, and recommends a volumiser on
   the return pipe specifically for *volume* problems (distinct from a flow-
-  capacity problem) rather than a wholesale repipe.
+  capacity problem) rather than a wholesale repipe. 12mm microbore is
+  reported as generally fine up to ~6kW loads on a well-insulated property —
+  and since pipe flow resistance follows a square law (see pump-power note
+  below), halving the heat load via a fabric upgrade quarters the resistance
+  problem, not just halves it, which one article cites as able to lift a
+  struggling microbore system's effective efficiency from ~350% to ~500%.
 - Target velocity guidance: ~0.5-1.0 m/s in copper, up to ~1.0-1.5 m/s in
   plastic (PEX/MLCP) — check primary pipe bore against required flow rate at
   design ΔT before assuming existing pipework is fine, especially on a retrofit
@@ -428,7 +501,25 @@ retrofit pipework problems:
 - Pump head/energy follows from flow rate × index-circuit resistance (longest
   run, pipe bore, fittings) — oversized pipe reduces resistance and lets the
   circulation pump run slower for the same flow, which is a real efficiency win
-  distinct from the compressor-side PR discussed above.
+  distinct from the compressor-side PR discussed above. **The pump square
+  law** (heatgeek.com): resistance rises with the *square* of flow rate, and
+  pump power with resistance × flow, so doubling the required flow rate
+  doesn't just quadruple resistance — it takes **~8x the pump power**. Keep
+  this in mind before assuming a flow-rate problem is "just" a bigger pump.
+- **Balancing target**: per heatgeek.com's balancing guide, the practical
+  secondary-side ΔT to balance *to* is roughly **30% of the flow temperature**
+  (e.g. ΔT21 at a 70°C flow, ΔT15 at 50°C) rather than a fixed "ΔT20 for
+  everything" rule — refines the ΔT5-vs-ΔT20 comparison above, which is about
+  heat-pump-vs-boiler flow rate, not the balancing target itself. A practical
+  balancing technique that avoids both the unreliable "feel the radiator" method
+  and the effort of measuring ΔT at every radiator: **balance on return
+  temperature alone** — an 8°C return-temperature error only shifts the mean
+  water temp by 4°C, a much smaller error than the same mistake made reading
+  ΔT or guessing by feel. System layouts that reduce or remove the need to
+  balance at all: deliberately oversized communal/branch pipework, manifold
+  ("home run") distribution, and reverse-return ("first in, last out")
+  pipework layouts — worth considering at design stage on a job where
+  balancing access will be difficult later.
 
 **Index circuit, KV, and a concrete sizing method** (from Urban Plumbers'
 walkthrough of Spruce's automated pipe-sizing tool — the actual design
@@ -492,10 +583,23 @@ output, not arbitrary rules like a manufacturer's "max 15m pipe run" claim):
   continuous low-flow-temp running rather than on/off cycling against a
   higher curve. They also flag zoning and third-party/smart thermostats as
   working *against* the curve rather than with it, which lines up with the
-  no-zones choice below. (Rough curve-to-design-flow mapping reported
-  secondhand on Renewable Heating Hub, not heatgeek.com directly — treat as
-  indicative, not authoritative: curve ~0.5-0.6 ≈ 38-40°C, ~0.7-0.8 ≈ 42-45°C,
-  ≥1.0 ≈ 50°C+.)
+  no-zones choice below. **Commission the curve on the coldest day available
+  (0°C or colder), not a mild day** — a curve set mild-weather-permissive will
+  be wrong (too flat) once real cold arrives. Once set, TRVs should be left
+  as **limiters, not targeters**: set ~1°C above each room's actual target, so
+  they only intervene against overshoot (solar/internal gains) rather than
+  doing the day-to-day modulation the curve should be doing. (Rough
+  curve-to-design-flow mapping reported secondhand on Renewable Heating Hub,
+  not heatgeek.com directly — treat as indicative, not authoritative: curve
+  ~0.5-0.6 ≈ 38-40°C, ~0.7-0.8 ≈ 42-45°C, ≥1.0 ≈ 50°C+.)
+- **Heat Geek Range Rating Method** (heatgeek.com) — a quick field procedure
+  for re-rating a heat pump's output once its actual flow-temp plateau is
+  observed on a cold day, without a full recalculation: if the plateau sits
+  roughly **halfway** between room temp and the outdoor design temp, double
+  the unit's rated power as the real achievable output at that point; if it
+  sits about **three-quarters** of the way, add ~20% instead. A ballpark field
+  check, not a substitute for the room-by-room calc above — useful for a
+  quick "is this unit actually keeping up" read during a cold snap.
 - SCOP (EN14825) is a standardised annual figure for comparing units on paper;
   PR (cumulative heat/cumulative electrical energy over the period actually
   monitored) is what tells you how a specific installed system is actually

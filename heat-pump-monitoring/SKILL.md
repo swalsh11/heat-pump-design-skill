@@ -31,6 +31,10 @@ checked against (ΔT-starvation cycling, weather-comp curve tradeoffs, etc.).
 - **Home Assistant** — if you already have a gateway integration exposing
   live Altherma sensors, check those first before standing up new
   infrastructure.
+- **[OpenEnergyMonitor heatpumpmonitor.org](https://heatpumpmonitor.org)** —
+  a public dataset of real, independently-monitored heat pump installs (Heat
+  Geek is among the contributors); useful as an external benchmark for a
+  measured PR/COP figure, alongside the design skill's own cited field data.
 - **[swalsh11/heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling)**
   — a HACS/AppDaemon app that automates the diagnosis method below: watches
   ESPAltherma's `INV frequency 1 (rps)` live for short-cycling, excludes DHW

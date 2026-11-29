@@ -31,6 +31,15 @@ checked against (ΔT-starvation cycling, weather-comp curve tradeoffs, etc.).
 - **Home Assistant** — if you already have a gateway integration exposing
   live Altherma sensors, check those first before standing up new
   infrastructure.
+- **[swalsh11/heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling)**
+  — a HACS/AppDaemon app that automates the diagnosis method below: watches
+  ESPAltherma's `INV frequency 1 (rps)` live for short-cycling, excludes DHW
+  runs, and nudges a weather-comp curve offset entity in small, bounded,
+  cooldown-gated steps when it crosses a threshold (reverting once cycling
+  settles). Ships with an offline backtest (`tests/replay.py`) that replays
+  the same detection logic against emoncms history — a good way to sanity-
+  check the method below without touching live hardware first. Starts in
+  dry-run by default.
 
 ## ESPAltherma
 
@@ -135,3 +144,4 @@ second measurement can confirm or correct it.
 | Ground-truth heat delivered (kWh), independent of any formula | a dedicated MID-certified heat meter |
 | Pulling history without touching the unit's serial port | Onecta API or existing HA gateway sensors — check gateway sensors first |
 | Cross-checking R1T/R4T calibration | a second independent ESP32 + clamp-on probes |
+| Automatically correcting short-cycling live, not just diagnosing it | [heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling) |

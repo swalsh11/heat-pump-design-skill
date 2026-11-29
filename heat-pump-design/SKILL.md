@@ -293,6 +293,14 @@ and the short-cycling-from-logged-data method are all in the companion
 Load that skill for anything about getting data off a running unit or
 diagnosing a specific instance of cycling.
 
+For automating the fix once cycling's diagnosed (rather than just diagnosing
+it), see [swalsh11/heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling)
+— a HACS/AppDaemon app that detects short-cycling live and nudges the
+weather-comp curve offset in small bounded steps, implementing the exact
+trade (raise flow temp to break the ΔT-starvation loop, at a modest
+efficiency cost) the Domoney paper above proposes but notes as not yet
+implemented.
+
 ## Heat Geek YouTube — additional design rules (transcript-sourced, Nov 2026)
 
 Pulled directly from heatgeek.com's YouTube channel (Adam, the presenter).

@@ -35,7 +35,7 @@ checked against (ΔT-starvation cycling, weather-comp curve tradeoffs, etc.).
   a public dataset of real, independently-monitored heat pump installs (Heat
   Geek is among the contributors); useful as an external benchmark for a
   measured PR/COP figure, alongside the design skill's own cited field data.
-- **[swalsh11/heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling)**
+- **[swalsh11/heat-pump-guardian](https://github.com/swalsh11/heat-pump-guardian)**
   — a HACS/AppDaemon app that automates the diagnosis method below: watches
   ESPAltherma's `INV frequency 1 (rps)` live for short-cycling, excludes DHW
   runs, and nudges a weather-comp curve offset entity in small, bounded,
@@ -148,7 +148,7 @@ counts (r 0.12). So check this first before assuming raised max modulation or th
 work: a setback only ~1 K below the room's natural overnight level makes the room hover on the thermostat threshold and *increases* short
 cycling (1 -> ~15 short starts a night); a deeper setback gives clean idle hours but can move the cycling to the evening. Always compare
 cycling in matched outdoor-temperature bins and keep a dated change log. Full write-up and tables:
-https://github.com/swalsh11/heat-pump-anti-cycling/blob/main/docs/field-notes-curve-and-setback.md
+https://github.com/swalsh11/heat-pump-guardian/blob/main/docs/field-notes-curve-and-setback.md
 
 ## Division of labour across tools
 
@@ -159,4 +159,4 @@ https://github.com/swalsh11/heat-pump-anti-cycling/blob/main/docs/field-notes-cu
 | Ground-truth heat delivered (kWh), independent of any formula | a dedicated MID-certified heat meter |
 | Pulling history without touching the unit's serial port | Onecta API or existing HA gateway sensors — check gateway sensors first |
 | Cross-checking R1T/R4T calibration | a second independent ESP32 + clamp-on probes |
-| Automatically correcting short-cycling live, not just diagnosing it | [heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling) |
+| Automatically correcting short-cycling live, not just diagnosing it | [heat-pump-guardian](https://github.com/swalsh11/heat-pump-guardian) |

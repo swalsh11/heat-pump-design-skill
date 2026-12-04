@@ -299,7 +299,7 @@ mechanism to check for in any short-cycling complaint.
 Field case, same symptom from control settings rather than sizing (Altherma, Nov 2026): lowering the weather curve ~3 K shortened mean runs
 ~40-50% at the same outdoor temperature, and a setback only ~1 K below the room's natural level caused ~15 short starts a night. Lower flow
 targets and shallow setbacks both push demand below the compressor's minimum output. See
-https://github.com/swalsh11/heat-pump-anti-cycling/blob/main/docs/field-notes-curve-and-setback.md
+https://github.com/swalsh11/heat-pump-guardian/blob/main/docs/field-notes-curve-and-setback.md
 
 Paper's proposed (not yet implemented) control improvement: let the AWHP
 temporarily raise flow temp (lowering instantaneous COP) specifically to break a
@@ -355,7 +355,7 @@ Load that skill for anything about getting data off a running unit or
 diagnosing a specific instance of cycling.
 
 For automating the fix once cycling's diagnosed (rather than just diagnosing
-it), see [swalsh11/heat-pump-anti-cycling](https://github.com/swalsh11/heat-pump-anti-cycling)
+it), see [swalsh11/heat-pump-guardian](https://github.com/swalsh11/heat-pump-guardian)
 — a HACS/AppDaemon app that detects short-cycling live and nudges the
 weather-comp curve offset in small bounded steps, implementing the exact
 trade (raise flow temp to break the ΔT-starvation loop, at a modest

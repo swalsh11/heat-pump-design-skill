@@ -139,6 +139,17 @@ Same spirit as the ESPAltherma-vs-second-sensor and Protons-for-Breakfast
 points above: don't trust a single, un-cross-checked number when a cheap
 second measurement can confirm or correct it.
 
+## Reading the Madoka / room-feedback offset from logs
+
+The offset the room controller applies is recoverable without any extra sensor: `offset = logged flow setpoint - curve(outdoor)`, using the
+curve parameters in force at each timestamp (clamp outdoor to the curve end points; exclude DHW hours). Worked example (Altherma, Nov 2026):
+mean -0.5 K, 5th-95th percentile -2.7 to +1.7 K, at the +/-5 K limit about 1% of the time, and no useful correlation with daily start
+counts (r 0.12). So check this first before assuming raised max modulation or the controller's trim explains cycling. Also from that
+work: a setback only ~1 K below the room's natural overnight level makes the room hover on the thermostat threshold and *increases* short
+cycling (1 -> ~15 short starts a night); a deeper setback gives clean idle hours but can move the cycling to the evening. Always compare
+cycling in matched outdoor-temperature bins and keep a dated change log. Full write-up and tables:
+https://github.com/swalsh11/heat-pump-anti-cycling/blob/main/docs/field-notes-curve-and-setback.md
+
 ## Division of labour across tools
 
 | Need | Tool |

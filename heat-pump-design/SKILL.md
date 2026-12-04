@@ -296,6 +296,11 @@ the thermostat disagrees, repeating. Stage 3's matched system sustained ΔT ~5°
 and ran in long (68 min mean), efficient cycles. This is the same ΔT-starvation
 mechanism to check for in any short-cycling complaint.
 
+Field case, same symptom from control settings rather than sizing (Altherma, Nov 2026): lowering the weather curve ~3 K shortened mean runs
+~40-50% at the same outdoor temperature, and a setback only ~1 K below the room's natural level caused ~15 short starts a night. Lower flow
+targets and shallow setbacks both push demand below the compressor's minimum output. See
+https://github.com/swalsh11/heat-pump-anti-cycling/blob/main/docs/field-notes-curve-and-setback.md
+
 Paper's proposed (not yet implemented) control improvement: let the AWHP
 temporarily raise flow temp (lowering instantaneous COP) specifically to break a
 low-ΔT short-cycling loop, trading a bit of instantaneous efficiency for much
